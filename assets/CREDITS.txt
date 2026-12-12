@@ -1,0 +1,5 @@
+click.wav: "lightclunk1.wav" from "Mechanical Sounds" by Brian MacIntosh (BMacZero), CC0
+https://opengameart.org/content/mechanical-sounds
+
+ffmpeg.exe is a separate program, built by BtbN/FFmpeg-Builds under the GPL v3.
+source: https://github.com/FFmpeg/FFmpeg
