@@ -8,7 +8,13 @@ $setup = Join-Path $env:TEMP 'DrzReplayWIN-Setup.exe'
 $updating = Test-Path (Join-Path $env:LOCALAPPDATA 'Programs\DrzReplayWIN\DrzReplayWIN.exe')
 
 Write-Host 'Downloading DrzReplayWIN...'
-Invoke-WebRequest -Uri $url -OutFile $setup -UseBasicParsing
+try {
+    Invoke-WebRequest -Uri $url -OutFile $setup -UseBasicParsing
+} catch {
+    Write-Host "Download failed: $($_.Exception.Message)" -ForegroundColor Red
+    Write-Host 'Check your connection and try again, or get DrzReplayWIN-Setup.exe from the releases page.'
+    return
+}
 Write-Host 'Installing...'
 $p = Start-Process -FilePath $setup -ArgumentList '/SILENT', '/SUPPRESSMSGBOXES', '/NORESTART', '/CLOSEAPPLICATIONS' -Wait -PassThru
 Remove-Item $setup -ErrorAction SilentlyContinue
