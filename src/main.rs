@@ -42,6 +42,11 @@ fn main() {
         println!("{}", C::VERSION);
         return;
     }
+    if has("--help") || has("-h") {
+        winutil::attach_parent_console();
+        println!("usage: DrzReplayWIN [command]\n\n  (no command)  open the window\n  save          save a replay now\n  record        start or stop recording a full video\n  restart       restart the recorder\n  quit          stop the recorder\n  --version");
+        return;
+    }
     if let Some(dir) = value("--selftest") {
         install_panic_log();
         winutil::attach_parent_console();
