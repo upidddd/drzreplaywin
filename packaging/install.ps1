@@ -3,6 +3,11 @@ $ErrorActionPreference = 'Stop'
 $ProgressPreference = 'SilentlyContinue'      # the progress bar makes downloads 10x slower in Windows PowerShell
 [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
 
+if (-not [Environment]::Is64BitOperatingSystem) {
+    Write-Host 'DrzReplayWIN needs 64-bit Windows.' -ForegroundColor Red
+    return
+}
+
 $url = 'https://github.com/@REPO@/releases/latest/download/DrzReplayWIN-Setup.exe'
 $setup = Join-Path $env:TEMP 'DrzReplayWIN-Setup.exe'
 $updating = Test-Path (Join-Path $env:LOCALAPPDATA 'Programs\DrzReplayWIN\DrzReplayWIN.exe')
