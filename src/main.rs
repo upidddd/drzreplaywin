@@ -62,6 +62,12 @@ fn main() {
     }
     let cmd = argv.iter().find(|a| !a.starts_with('-')).cloned().unwrap_or_else(|| "show".into());
     let quiet = has("--background") || has("--updated");
+    // a typo must not start the recorder
+    if !quiet && !matches!(cmd.as_str(), "show" | "save" | "record" | "quit" | "restart") {
+        winutil::attach_parent_console();
+        eprintln!("{}: unknown command: {cmd} (try --help)", C::APP_NAME);
+        std::process::exit(2);
+    }
     if let Some(reply) = ipc::request(if quiet { "ping" } else { &cmd }, json!({})) {
         winutil::attach_parent_console();
         std::process::exit(if reply.get("ok").and_then(|o| o.as_bool()).unwrap_or(true) { 0 } else { 1 });
