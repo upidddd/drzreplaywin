@@ -65,6 +65,16 @@ what it does
     or the window installs it (turn the check off in settings)
 
 
+from the command line
+
+    DrzReplayWIN save       save a replay now
+    DrzReplayWIN record     start or stop recording a full video
+    DrzReplayWIN restart    restart the recorder
+    DrzReplayWIN quit       stop the recorder
+
+Handy for a macro key or a script. The recorder has to be running.
+
+
 how it works
 
     ffmpeg grabs the screen with Desktop Duplication (ddagrab) and hands
