@@ -57,6 +57,12 @@ fn main() {
     if has("--window") {
         std::process::exit(ui::run_window(None));
     }
+    // a mistyped option must not start the recorder either
+    if let Some(f) = argv.iter().find(|a| a.starts_with('-') && !matches!(a.as_str(), "--background" | "--updated" | "--after")) {
+        winutil::attach_parent_console();
+        eprintln!("{}: unknown option: {f} (try --help)", C::APP_NAME);
+        std::process::exit(2);
+    }
     if let Some(pid) = value("--after").and_then(|p| p.parse().ok()) {
         winutil::wait_for_exit(pid, 20);
     }
