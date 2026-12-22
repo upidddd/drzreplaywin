@@ -3,7 +3,7 @@
 & {
     $ErrorActionPreference = 'Stop'
     $ProgressPreference = 'SilentlyContinue'      # the progress bar makes downloads 10x slower in Windows PowerShell
-    [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
+    [Net.ServicePointManager]::SecurityProtocol = [Net.ServicePointManager]::SecurityProtocol -bor [Net.SecurityProtocolType]::Tls12   # Tls12 added, the caller's other protocols stay
 
     if (-not [Environment]::Is64BitOperatingSystem) {
         Write-Host 'DrzReplayWIN needs 64-bit Windows.' -ForegroundColor Red
