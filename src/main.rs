@@ -74,6 +74,11 @@ fn main() {
         eprintln!("{}: unknown command: {cmd} (try --help)", C::APP_NAME);
         std::process::exit(2);
     }
+    if let Some(a) = argv.iter().filter(|a| !a.starts_with('-')).nth(1).filter(|_| !quiet) {
+        winutil::attach_parent_console();
+        eprintln!("{}: unknown argument: {a} (try --help)", C::APP_NAME);
+        std::process::exit(2);
+    }
     if let Some(reply) = ipc::request(if quiet { "ping" } else { &cmd }, json!({})) {
         winutil::attach_parent_console();
         std::process::exit(if reply.get("ok").and_then(|o| o.as_bool()).unwrap_or(true) { 0 } else { 1 });
