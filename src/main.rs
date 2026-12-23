@@ -87,11 +87,11 @@ fn main() {
         eprintln!("{}: {cmd} failed", C::APP_NAME);
         std::process::exit(1);
     }
-    if matches!(cmd.as_str(), "save" | "record" | "quit" | "restart") {
+    if matches!(cmd.as_str(), "save" | "record" | "quit") {
         winutil::attach_parent_console();
         eprintln!("{} is not running", C::APP_NAME);
         std::process::exit(1);
     }
-    let (svc, rx) = service::Service::start(!quiet, has("--updated"), false);
+    let (svc, rx) = service::Service::start(!quiet && cmd != "restart", has("--updated"), false);
     std::process::exit(svc.run(rx));
 }
