@@ -81,7 +81,11 @@ fn main() {
     }
     if let Some(reply) = ipc::request(if quiet { "ping" } else { &cmd }, json!({})) {
         winutil::attach_parent_console();
-        std::process::exit(if reply.get("ok").and_then(|o| o.as_bool()).unwrap_or(true) { 0 } else { 1 });
+        if reply.get("ok").and_then(|o| o.as_bool()).unwrap_or(true) {
+            std::process::exit(0);
+        }
+        eprintln!("{}: {cmd} failed", C::APP_NAME);
+        std::process::exit(1);
     }
     if matches!(cmd.as_str(), "save" | "record" | "quit" | "restart") {
         winutil::attach_parent_console();
