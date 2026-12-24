@@ -75,6 +75,10 @@ from the command line
 Handy for a macro key or a script. save, record and quit need the
 recorder to be running; restart starts it when it is not.
 
+The program is not on PATH. Use its full path, or run it from there:
+
+    %LOCALAPPDATA%\Programs\DrzReplayWIN\DrzReplayWIN.exe save
+
 
 how it works
 
