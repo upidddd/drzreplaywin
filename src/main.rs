@@ -37,14 +37,14 @@ fn main() {
     let argv: Vec<String> = std::env::args().skip(1).collect();
     let has = |f: &str| argv.iter().any(|a| a == f);
     let value = |f: &str| argv.iter().position(|a| a == f).and_then(|i| argv.get(i + 1)).cloned();
-    if has("--version") {
+    if has("--version") || has("-v") {
         winutil::attach_parent_console();
         println!("{}", C::VERSION);
         return;
     }
     if has("--help") || has("-h") {
         winutil::attach_parent_console();
-        println!("usage: DrzReplayWIN [command]\n\n  (no command)  open the window\n  save          save a replay now\n  record        start or stop recording a full video\n  restart       restart the recorder\n  quit          stop the recorder\n  --version");
+        println!("usage: DrzReplayWIN [command]\n\n  (no command)  open the window\n  save          save a replay now\n  record        start or stop recording a full video\n  restart       restart the recorder\n  quit          stop the recorder\n  --version, -v");
         return;
     }
     if let Some(dir) = value("--selftest") {
