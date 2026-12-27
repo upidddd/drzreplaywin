@@ -23,6 +23,7 @@ Also on the releases page:
     DrzReplayWIN-portable.zip       unpack anywhere, run DrzReplayWIN.exe
 
 To take it off: Settings > Apps > Installed apps > DrzReplayWIN.
+Your clips and your settings (%APPDATA%\DrzReplayWIN) stay.
 
 Any graphics card: without NVENC, AMF or Quick Sync the CPU encodes.
 
