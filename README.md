@@ -105,7 +105,7 @@ when something is wrong
 build
 
     stable Rust, on Windows: cargo build --release
-    the program is target\release\drzreplay.exe, it runs without installing
+    the program is target\release\DrzReplayWIN.exe, it runs without installing
     ffmpeg.exe next to the program (the release has one)
 
 
